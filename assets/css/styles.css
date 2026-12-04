@@ -488,21 +488,26 @@ p:last-child { margin-bottom: 0; }
 .hamper dd a:hover { text-decoration-color: var(--wheat); }
 
 /* ---------- Diwali 2026 collection ---------- */
-.diwali {
+.diwali,
+.season {
   margin-top: clamp(3rem, 5vw, 4.5rem);
   scroll-margin-top: 100px;
 }
-.diwali-head {
+.diwali-head,
+.season-head {
   text-align: center;
   max-width: 70ch;
   margin: 0 auto clamp(2rem, 3.5vw, 2.8rem);
 }
-.diwali-head h3 {
+.diwali-head h3,
+.season-head h3 {
   font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem);
   margin-bottom: 0.8rem;
 }
-.diwali-head > p { font-size: 0.95rem; color: rgba(255, 255, 255, 0.72); }
-.diwali-meta {
+.diwali-head > p,
+.season-head > p { font-size: 0.95rem; color: rgba(255, 255, 255, 0.72); }
+.diwali-meta,
+.season-meta {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -512,8 +517,97 @@ p:last-child { margin-bottom: 0; }
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-.diwali-meta span { color: rgba(255, 255, 255, 0.55); }
-.diwali-meta span:first-child { color: var(--wheat); }
+.diwali-meta span,
+.season-meta span { color: rgba(255, 255, 255, 0.55); }
+.diwali-meta span:first-child,
+.season-meta span:first-child { color: var(--wheat); }
+
+/* ---------- Christmas menu columns ---------- */
+.mcols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.mgroup {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(234, 205, 151, 0.24);
+  border-radius: 4px;
+  padding: clamp(1.4rem, 2.4vw, 1.9rem);
+}
+.mgroup h4 {
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--wheat);
+  margin-bottom: 0.9rem;
+}
+.mgroup h4.mgroup-next {
+  margin-top: 1.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(234, 205, 151, 0.22);
+}
+.mlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.mlist li {
+  font-size: 1.02rem;
+  font-family: var(--display);
+  color: var(--paper);
+  line-height: 1.25;
+}
+.mlist li span {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--body);
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* ---------- Diwali proof: packing photos + client quote ---------- */
+.proof { margin-top: clamp(1.8rem, 3.5vw, 2.6rem); }
+.proof .gallery-label { margin-bottom: 1.1rem; }
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.75rem, 1.5vw, 1.1rem);
+}
+.proof-grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 4px;
+  transition: transform 0.4s var(--ease);
+}
+.proof-grid img:hover { transform: scale(1.03); }
+@media (max-width: 860px) {
+  .proof-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.proof-quote {
+  margin: clamp(1.4rem, 3vw, 2rem) auto 0;
+  max-width: 62ch;
+  text-align: center;
+  padding: 0 clamp(0.5rem, 3vw, 2rem);
+}
+.proof-quote p {
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.3rem);
+  line-height: 1.45;
+  color: var(--paper);
+  margin-bottom: 1rem;
+  text-wrap: balance;
+}
+.proof-quote p::before { content: "\201C"; }
+.proof-quote p::after { content: "\201D"; }
+.proof-quote cite {
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--wheat);
+}
 
 .dcards {
   display: grid;
